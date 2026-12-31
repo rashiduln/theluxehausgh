@@ -20,7 +20,7 @@
 <script>
 (function(){
   if (window.lhSchedInit) return; window.lhSchedInit = 1;
-  var VIP = 'Outside Accra (VIP bus)', AM = '9:00 AM to 12:00 PM', PM = '1:30 PM to 7:00 PM', VIPW = 'VIP bus, within 24 hours after payment', PAID = 'Paid same-day (+GHS 30)';
+  var VIP = 'Outside Accra (VIP bus)', AM = '9:00 AM to 12:00 PM', PM = '1:30 PM to 7:00 PM', VIPW = 'VIP bus, within 24 hours after payment', PAID = 'Paid same-day (+GHS 50)';
   var HOL = ['2027-01-01','2027-01-07','2027-01-08','2027-03-06','2027-03-08','2027-03-26','2027-03-29','2027-05-01','2027-05-03','2027-07-01','2027-07-02','2027-09-21','2027-09-24','2027-12-03','2027-12-24','2027-12-25','2027-12-26','2027-12-27'];
   var DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAY = 864e5;
   function q(s){ return document.querySelector(s); }
@@ -31,7 +31,7 @@
     var n = now(), o = [];
     if (HOL.indexOf(iso(n.day)) < 0) {
       if (n.h < 12) o.push({ v: iso(n.day), l: 'Today, ' + nice(n.day), k: 'today', t: n.day });
-      else if (n.h < 15) o.push({ v: iso(n.day) + '|paid', l: 'Today, same-day delivery (+GHS 30)', k: 'paid', t: n.day });
+      else if (n.h < 16) o.push({ v: iso(n.day) + '|paid', l: 'Today, same-day delivery (+GHS 50)', k: 'paid', t: n.day });
     }
     for (var i = 1; i <= 14; i++) {
       var t = n.day + i * DAY;
@@ -59,7 +59,7 @@
     pickBox.hidden = vip; vipBox.hidden = !vip;
     [d, w].forEach(function(el){ el.required = !vip; el.disabled = vip; });
     var lead = q('.lh-sched__lead');
-    lead.textContent = n.h < 12 ? 'Order before 12 PM and we can deliver today between 1:30 and 7 PM.' : (n.h < 15 ? 'Orders placed after 12 PM are delivered from tomorrow. Need it today? Choose same-day delivery for GHS 30 extra.' : 'Orders placed after 12 PM are delivered from tomorrow.');
+    lead.textContent = n.h < 12 ? 'Order before 12 PM and we can deliver today between 1:30 and 7 PM.' : (n.h < 16 ? 'Orders placed after 12 PM are delivered from tomorrow. Need it today? Choose same-day delivery for GHS 50 extra.' : 'Orders placed after 12 PM are delivered from tomorrow.');
     var wins = o && (o.k === 'today' || o.k === 'paid') ? [PM] : [AM, PM];
     var wv = w.value;
     w.innerHTML = '<option value="">Choose a time</option>' + wins.map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('');
