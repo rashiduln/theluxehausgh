@@ -41,7 +41,7 @@
     return o;
   }
   var opts = [];
-  function area(){ var s = q('.lh-area__select'); return s ? s.value : ''; }
+  function area(){ var s = q('select[name="attributes[Delivery area]"]'); return s ? s.value : ''; }
   function pick(){ var s = q('.lh-sched__date'); if (!s) return null; for (var i = 0; i < opts.length; i++) { if (opts[i].v === s.value) return opts[i]; } return null; }
   function fill(keep){
     var s = q('.lh-sched__date'); if (!s) return true;
@@ -103,7 +103,7 @@
   q('.lh-sched__date').addEventListener('change', function(){ ui(); save(); });
   q('.lh-sched__win').addEventListener('change', save);
   q('.lh-sched__same').addEventListener('change', save);
-  var as = q('.lh-area__select'); if (as) as.addEventListener('change', ui);
+  var as = q('select[name="attributes[Delivery area]"]'); if (as) as.addEventListener('change', ui);
 })();
 </script>
 <style>
