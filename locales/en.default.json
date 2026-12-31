@@ -369,6 +369,10 @@
             "address2": "Enter a landmark near your address"
           }
         }
+      },
+      "shipping": {
+        "shipping_method_title": "Delivery method",
+        "shipping_method_rollup_accessibility_label": "Delivery method options"
       }
     }
   }
