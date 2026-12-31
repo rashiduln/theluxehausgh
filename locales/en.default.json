@@ -357,7 +357,9 @@
     "checkout": {
       "contact": {
         "address2_label": "Landmark (e.g. near Shell, Spintex Road)",
-        "optional_address2_label": "Landmark (e.g. near Shell, Spintex Road)"
+        "optional_address2_label": "Landmark (e.g. near Shell, Spintex Road)",
+        "phone_label": "Phone (WhatsApp)",
+        "optional_phone_label": "Phone (WhatsApp)"
       },
       "field_errors": {
         "address_line2_blank": "Enter a landmark near your address",
