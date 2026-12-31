@@ -403,7 +403,11 @@
       "order_summary": {
         "updated_shipping_method": "Updated delivery method: {{ shipping_method }}",
         "enter_shipping_address": "Enter delivery address",
-        "shipping_information_does_not_meet_discount_requirements_notice": "<strong style=\"text-transform:uppercase\">{{ code }}</strong> discount code isn’t available for your delivery address"
+        "shipping_information_does_not_meet_discount_requirements_notice": "<strong style=\"text-transform:uppercase\">{{ code }}</strong> discount code isn’t available for your delivery address",
+        "shipping_label": "Delivery",
+        "shipping_discount_title": "Delivery Discount",
+        "shipping_policy_link": "Delivery costs",
+        "multiple_shipping_lines_label": "Delivery total"
       },
       "payment": {
         "shipping_rate_updated": "Available delivery methods have been updated. Confirm your choice before checking out.",
