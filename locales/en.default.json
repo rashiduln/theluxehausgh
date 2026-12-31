@@ -363,7 +363,8 @@
         "address_line2_blank": "Enter a landmark near your address",
         "address_address2_blank": "Enter a landmark near your address",
         "delivery_line_detail_changed": "Some delivery details may have changed. Verify your delivery method and try again.",
-        "shipping_method_invalid_phone_number": "Update the phone number in your delivery address to see available delivery methods."
+        "shipping_method_invalid_phone_number": "Update the phone number in your delivery address to see available delivery methods.",
+        "address_country_not_supported": "We don’t deliver to this country or region. Enter a new delivery address and try again."
       },
       "wallets": {
         "errors": {
@@ -387,7 +388,9 @@
         "method_summary": {
           "incomplete_address_entered": "Enter a complete delivery address to view available delivery methods",
           "incomplete_address_selected": "Select a complete delivery address to view available delivery methods"
-        }
+        },
+        "missing_shipping_address": "Delivery address is missing",
+        "add_shipping_address": "Add delivery address"
       },
       "general": {
         "choose_shipping_method": "Choose a delivery method"
@@ -396,14 +399,21 @@
         "invalid_shipping_method_summary": "Select a valid delivery address to view available delivery methods"
       },
       "order_summary": {
-        "updated_shipping_method": "Updated delivery method: {{ shipping_method }}"
+        "updated_shipping_method": "Updated delivery method: {{ shipping_method }}",
+        "enter_shipping_address": "Enter delivery address",
+        "shipping_information_does_not_meet_discount_requirements_notice": "<strong style=\"text-transform:uppercase\">{{ code }}</strong> discount code isn’t available for your delivery address"
       },
       "payment": {
-        "shipping_rate_updated": "Available delivery methods have been updated. Confirm your choice before checking out."
+        "shipping_rate_updated": "Available delivery methods have been updated. Confirm your choice before checking out.",
+        "same_billing_address_label": "Same as delivery address",
+        "payment_method_not_available_for_shipping_address_error": "Payment method not available for selected delivery address. Choose another payment method.",
+        "billing_must_match_shipping_notice": "Your payment method’s billing address must match the delivery address.",
+        "same_billing_address_checkbox_label": "Use delivery address as billing address"
       },
       "shipping_errors": {
         "empty_state": "Enter your delivery address to view available delivery methods.",
-        "invalid_selected_address_with_update_link": "Selected delivery address is not valid. {{ update_address_link }} or select a different address"
+        "invalid_selected_address_with_update_link": "Selected delivery address is not valid. {{ update_address_link }} or select a different address",
+        "invalid_selected_address": "Selected delivery address is not valid"
       },
       "thank_you": {
         "shipping_method_title": "Delivery method",
@@ -447,6 +457,19 @@
           "one": "This order will be delivered to an address provided by {{merchant}}. Select a delivery address.",
           "other": "This order will be delivered to an address provided by {{merchant}}. Select a delivery address."
         }
+      },
+      "delivery_options": {
+        "shipping_address": "Delivery address"
+      },
+      "billing": {
+        "same_as_shipping": "Same as delivery address"
+      },
+      "payment_errors": {
+        "payment_approval_terms_mismatch": "This payment approval doesn’t match this checkout’s total, currency, delivery address, or payment method. Approve the updated purchase to continue.",
+        "shipping_must_match_billing": "Billing address must match delivery address. Use a different payment method.",
+        "shipping_company_required_error": "{{shopName}} requires a company name for the delivery address.",
+        "missing_shipping_address": "Your payment couldn’t be processed because your delivery address is missing. Add a delivery address and try again.",
+        "invalid_shipping_address": "Your payment couldn’t be processed because we couldn’t find your delivery address. Check your delivery address and try again."
       }
     }
   },
