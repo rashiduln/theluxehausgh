@@ -372,7 +372,20 @@
       },
       "shipping": {
         "shipping_method_title": "Delivery method",
-        "shipping_method_rollup_accessibility_label": "Delivery method options"
+        "shipping_method_rollup_accessibility_label": "Delivery method options",
+        "no_rates_for_cart_or_destination_notice": "There are no delivery methods available for your cart or address",
+        "different_shipping_method_summary": "Enter a different delivery address to view available delivery methods",
+        "invalid_shipping_method_summary": "Enter a valid delivery address to view available delivery methods",
+        "invalid_shipping_method_summary_selected": "Select a different delivery address to view available delivery methods"
+      },
+      "general": {
+        "choose_shipping_method": "Choose a delivery method"
+      },
+      "customer_account": {
+        "invalid_shipping_method_summary": "Select a valid delivery address to view available delivery methods"
+      },
+      "order_summary": {
+        "updated_shipping_method": "Updated delivery method: {{ shipping_method }}"
       }
     }
   }
