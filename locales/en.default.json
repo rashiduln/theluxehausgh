@@ -361,7 +361,9 @@
       },
       "field_errors": {
         "address_line2_blank": "Enter a landmark near your address",
-        "address_address2_blank": "Enter a landmark near your address"
+        "address_address2_blank": "Enter a landmark near your address",
+        "delivery_line_detail_changed": "Some delivery details may have changed. Verify your delivery method and try again.",
+        "shipping_method_invalid_phone_number": "Update the phone number in your delivery address to see available delivery methods."
       },
       "wallets": {
         "errors": {
@@ -376,7 +378,11 @@
         "no_rates_for_cart_or_destination_notice": "There are no delivery methods available for your cart or address",
         "different_shipping_method_summary": "Enter a different delivery address to view available delivery methods",
         "invalid_shipping_method_summary": "Enter a valid delivery address to view available delivery methods",
-        "invalid_shipping_method_summary_selected": "Select a different delivery address to view available delivery methods"
+        "invalid_shipping_method_summary_selected": "Select a different delivery address to view available delivery methods",
+        "method_summary": {
+          "incomplete_address_entered": "Enter a complete delivery address to view available delivery methods",
+          "incomplete_address_selected": "Select a complete delivery address to view available delivery methods"
+        }
       },
       "general": {
         "choose_shipping_method": "Choose a delivery method"
@@ -386,6 +392,21 @@
       },
       "order_summary": {
         "updated_shipping_method": "Updated delivery method: {{ shipping_method }}"
+      },
+      "payment": {
+        "shipping_rate_updated": "Available delivery methods have been updated. Confirm your choice before checking out."
+      },
+      "shipping_errors": {
+        "empty_state": "Enter your delivery address to view available delivery methods."
+      },
+      "thank_you": {
+        "shipping_method_title": "Delivery method"
+      },
+      "review": {
+        "blocks": {
+          "shipping_method_title": "Delivery method",
+          "change_shipping_method_link_label": "Change delivery method"
+        }
       }
     }
   }
