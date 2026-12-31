@@ -393,7 +393,9 @@
         "add_shipping_address": "Add delivery address"
       },
       "general": {
-        "choose_shipping_method": "Choose a delivery method"
+        "choose_shipping_method": "Choose a delivery method",
+        "continue_to_shipping_method": "Continue to delivery",
+        "back_to_shipping_method": "Return to delivery"
       },
       "customer_account": {
         "invalid_shipping_method_summary": "Select a valid delivery address to view available delivery methods"
@@ -470,6 +472,11 @@
         "shipping_company_required_error": "{{shopName}} requires a company name for the delivery address.",
         "missing_shipping_address": "Your payment couldn’t be processed because your delivery address is missing. Add a delivery address and try again.",
         "invalid_shipping_address": "Your payment couldn’t be processed because we couldn’t find your delivery address. Check your delivery address and try again."
+      },
+      "ucp": {
+        "totals": {
+          "fulfillment": "Delivery"
+        }
       }
     }
   },
