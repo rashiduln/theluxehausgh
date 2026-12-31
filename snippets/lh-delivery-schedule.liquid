@@ -1,0 +1,113 @@
+{%- comment -%} Delivery date and time picker on the cart page, rendered inside lh-delivery-area. Saved on the order as cart attributes "Delivery date", "Delivery window" and "Same day". Paid same-day adds the Delivery Fee "Same-day" variant through lh-delivery-area. Times follow Accra time (UTC). Holiday list: update each year and add Eid dates when announced. {%- endcomment -%}
+<div class="lh-sched" data-date="{{ cart.attributes['Delivery date'] | escape }}" data-win="{{ cart.attributes['Delivery window'] | escape }}" data-same="{{ cart.attributes['Same day'] | escape }}">
+  <div class="lh-sched__pick">
+    <label class="lh-area__label"><span>Delivery date</span>
+      <select class="lh-area__select lh-sched__date" form="cart-form" required><option value="">Choose a date</option></select>
+    </label>
+    <p class="lh-area__hint lh-sched__lead"></p>
+    <label class="lh-area__label"><span>Delivery time</span>
+      <select class="lh-area__select lh-sched__win" form="cart-form" required><option value="">Choose a time</option></select>
+    </label>
+    <label class="lh-area__label lh-sched__today" hidden><span>If we're able to come today between 1:30 and 7 PM, would that work?</span>
+      <select class="lh-area__select lh-sched__same" form="cart-form"><option value="">Choose an answer (optional)</option><option value="Yes, today works if you can">Yes, today works if you can</option><option value="Please keep it for tomorrow">Please keep it for tomorrow</option></select>
+    </label>
+    <p class="lh-area__hint lh-sched__todaynote" hidden>Same-day delivery isn't guaranteed for orders after 12 PM, but we'll do our best and confirm with you on WhatsApp.</p>
+    <p class="lh-area__hint">We'll confirm your delivery time once your payment is received. Need delivery on a public holiday? Message us on WhatsApp and we'll try to arrange it for an extra fee.</p>
+    <p class="lh-area__hint lh-sched__msg" role="alert" hidden></p>
+  </div>
+  <p class="lh-area__hint lh-sched__vip" hidden>We send VIP bus orders within 24 hours after payment.</p>
+</div>
+<script>
+(function(){
+  if (window.lhSchedInit) return; window.lhSchedInit = 1;
+  var VIP = 'Outside Accra (VIP bus)', AM = '9:00 AM to 12:00 PM', PM = '1:30 PM to 7:00 PM', VIPW = 'VIP bus, within 24 hours after payment', PAID = 'Paid same-day (+GHS 30)';
+  var HOL = ['2027-01-01','2027-01-07','2027-01-08','2027-03-06','2027-03-08','2027-03-26','2027-03-29','2027-05-01','2027-05-03','2027-07-01','2027-07-02','2027-09-21','2027-09-24','2027-12-03','2027-12-24','2027-12-25','2027-12-26','2027-12-27'];
+  var DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAY = 864e5;
+  function q(s){ return document.querySelector(s); }
+  function iso(t){ return new Date(t).toISOString().slice(0, 10); }
+  function nice(t){ var x = new Date(t); return DN[x.getUTCDay()] + ', ' + MN[x.getUTCMonth()] + ' ' + x.getUTCDate(); }
+  function now(){ var x = new Date(); return { h: x.getUTCHours() + x.getUTCMinutes() / 60, day: Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) }; }
+  function list(){
+    var n = now(), o = [];
+    if (HOL.indexOf(iso(n.day)) < 0) {
+      if (n.h < 12) o.push({ v: iso(n.day), l: 'Today, ' + nice(n.day), k: 'today', t: n.day });
+      else if (n.h < 15) o.push({ v: iso(n.day) + '|paid', l: 'Today, same-day delivery (+GHS 30)', k: 'paid', t: n.day });
+    }
+    for (var i = 1; i <= 14; i++) {
+      var t = n.day + i * DAY;
+      if (HOL.indexOf(iso(t)) > -1) continue;
+      o.push({ v: iso(t), l: (i === 1 ? 'Tomorrow, ' : '') + nice(t), k: i === 1 ? 'tomorrow' : 'later', t: t });
+    }
+    return o;
+  }
+  var opts = [];
+  function area(){ var s = q('.lh-area__select'); return s ? s.value : ''; }
+  function pick(){ var s = q('.lh-sched__date'); if (!s) return null; for (var i = 0; i < opts.length; i++) { if (opts[i].v === s.value) return opts[i]; } return null; }
+  function fill(keep){
+    var s = q('.lh-sched__date'); if (!s) return true;
+    var had = keep !== undefined ? keep : s.value;
+    opts = list();
+    s.innerHTML = '<option value="">Choose a date</option>' + opts.map(function(o){ return '<option value="' + o.v + '">' + o.l + '</option>'; }).join('');
+    var ok = opts.some(function(o){ return o.v === had; });
+    s.value = ok ? had : '';
+    return ok || !had;
+  }
+  function ui(){
+    var vip = area() === VIP, n = now(), o = pick();
+    var pickBox = q('.lh-sched__pick'), vipBox = q('.lh-sched__vip'), d = q('.lh-sched__date'), w = q('.lh-sched__win');
+    if (!pickBox) return;
+    pickBox.hidden = vip; vipBox.hidden = !vip;
+    [d, w].forEach(function(el){ el.required = !vip; el.disabled = vip; });
+    var lead = q('.lh-sched__lead');
+    lead.textContent = n.h < 12 ? 'Order before 12 PM and we can deliver today between 1:30 and 7 PM.' : (n.h < 15 ? 'Orders placed after 12 PM are delivered from tomorrow. Need it today? Choose same-day delivery for GHS 30 extra.' : 'Orders placed after 12 PM are delivered from tomorrow.');
+    var wins = o && (o.k === 'today' || o.k === 'paid') ? [PM] : [AM, PM];
+    var wv = w.value;
+    w.innerHTML = '<option value="">Choose a time</option>' + wins.map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('');
+    w.value = wins.indexOf(wv) > -1 ? wv : '';
+    var ask = !vip && o && o.k === 'tomorrow' && n.h >= 12 && n.h < 17;
+    q('.lh-sched__today').hidden = !ask; q('.lh-sched__todaynote').hidden = !ask;
+    if (!ask) q('.lh-sched__same').value = '';
+  }
+  window.lhSchedState = function(a){
+    if (a === VIP) return { paid: false, attrs: { 'Delivery date': 'VIP bus', 'Delivery window': VIPW, 'Same day': '' } };
+    var o = pick(), w = q('.lh-sched__win'), s = q('.lh-sched__same');
+    var paid = !!(o && o.k === 'paid');
+    return { paid: paid, attrs: {
+      'Delivery date': o ? o.v.slice(0, 10) + ' (' + nice(o.t) + ')' : '',
+      'Delivery window': w ? w.value : '',
+      'Same day': paid ? PAID : (s && !q('.lh-sched__today').hidden ? s.value : '')
+    } };
+  };
+  window.lhSchedCheck = function(){
+    if (area() === VIP) return true;
+    var msg = q('.lh-sched__msg'), before = q('.lh-sched__date').value, wBefore = q('.lh-sched__win').value;
+    var ok = fill(before); ui();
+    if (!ok || q('.lh-sched__win').value !== wBefore) {
+      msg.textContent = 'Delivery times have changed since you chose. Please choose your delivery date and time again.';
+      msg.hidden = false;
+      if (window.lhSetArea) window.lhSetArea(area());
+      return false;
+    }
+    msg.hidden = true;
+    return true;
+  };
+  function save(){ q('.lh-sched__msg').hidden = true; if (window.lhSetArea) window.lhSetArea(area()); }
+  var box = q('.lh-sched'); if (!box) return;
+  var sd = box.dataset.date || '', start = sd.slice(0, 10);
+  if (box.dataset.same === PAID) start += '|paid';
+  fill(start);
+  q('.lh-sched__win').innerHTML = '<option value="' + (box.dataset.win || '') + '"></option>';
+  q('.lh-sched__win').value = box.dataset.win || '';
+  ui();
+  q('.lh-sched__same').value = q('.lh-sched__today').hidden ? '' : (box.dataset.same || '');
+  q('.lh-sched__date').addEventListener('change', function(){ ui(); save(); });
+  q('.lh-sched__win').addEventListener('change', save);
+  q('.lh-sched__same').addEventListener('change', save);
+  var as = q('.lh-area__select'); if (as) as.addEventListener('change', ui);
+})();
+</script>
+<style>
+.lh-sched, .lh-sched__pick { display: flex; flex-direction: column; gap: 6px; }
+.lh-area [hidden] { display: none !important; }
+.lh-sched__msg { color: #f2b8a2; }
+</style>
