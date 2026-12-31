@@ -369,7 +369,12 @@
         "errors": {
           "missing": {
             "address2": "Enter a landmark near your address"
-          }
+          },
+          "invalid": {
+            "shipping_address": "Enter a valid delivery address",
+            "billing_must_match_shipping": "Must match delivery address"
+          },
+          "select_different_shipping_address_to_resolve_errors": "Your delivery address is invalid. Select a different address or use a new one."
         }
       },
       "shipping": {
@@ -397,16 +402,66 @@
         "shipping_rate_updated": "Available delivery methods have been updated. Confirm your choice before checking out."
       },
       "shipping_errors": {
-        "empty_state": "Enter your delivery address to view available delivery methods."
+        "empty_state": "Enter your delivery address to view available delivery methods.",
+        "invalid_selected_address_with_update_link": "Selected delivery address is not valid. {{ update_address_link }} or select a different address"
       },
       "thank_you": {
-        "shipping_method_title": "Delivery method"
+        "shipping_method_title": "Delivery method",
+        "shipping_address_title": "Delivery address",
+        "shipping_address_map_title": "Google map displaying pin point of delivery address: {{ address }}",
+        "marker": {
+          "shipping": "Delivery address"
+        },
+        "missing_shipping_address_banner": {
+          "title": "Order doesn’t have a delivery address"
+        }
       },
       "review": {
         "blocks": {
           "shipping_method_title": "Delivery method",
-          "change_shipping_method_link_label": "Change delivery method"
+          "change_shipping_method_link_label": "Change delivery method",
+          "change_shipping_address_link_label": "Change delivery address"
         }
+      },
+      "no_address_location": {
+        "header": "You don’t have a delivery address for this location",
+        "alt_header": "Missing delivery address"
+      },
+      "shop_wallet": {
+        "shipping_address": {
+          "heading": "Delivery address"
+        }
+      },
+      "notice_banner": {
+        "individual_violations_title": {
+          "DeliveryViolations": "Delivery address"
+        },
+        "delivery_address_validation_errors_banner": {
+          "title": "Delivery address is invalid",
+          "use_different_address": "Use a different delivery address"
+        },
+        "shipping_address_incomplete_title": "Delivery address is incomplete"
+      },
+      "review_address_modal": {
+        "subtitle": {
+          "one": "This order will be delivered to an address provided by {{merchant}}. Select a delivery address.",
+          "other": "This order will be delivered to an address provided by {{merchant}}. Select a delivery address."
+        }
+      }
+    }
+  },
+  "customer_accounts": {
+    "order_details": {
+      "shipping": {
+        "address": "Delivery address"
+      },
+      "edit_summary": {
+        "shipping_address": "Delivery address"
+      }
+    },
+    "addresses": {
+      "edit_modal_title": {
+        "shipping": "Edit delivery address"
       }
     }
   }
